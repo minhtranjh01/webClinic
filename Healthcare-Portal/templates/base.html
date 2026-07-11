@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Provincial Healthcare Information Portal{% endblock %}</title>
+<meta name="description" content="Official healthcare information portal for the province — hospitals, doctors, services, appointments, and an AI health assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-pulse">
+    <i class="fa-solid fa-heart-pulse"></i>
+  </div>
+</div>
+
+<!-- Sticky Navbar -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="{{ url_for('index') }}" class="nav-logo">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>Provincial<b>Health</b></span>
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('hospitals_page') }}">Hospitals</a>
+      <a href="{{ url_for('doctors_page') }}">Doctors</a>
+      <a href="{{ url_for('services_page') }}">Services</a>
+      <a href="{{ url_for('news_page') }}">News</a>
+      <a href="{{ url_for('contact_page') }}">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="nav-search">
+        <input type="text" id="nav-search-input" placeholder="Search hospitals, doctors...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a href="{{ url_for('appointment_page') }}" class="btn btn-primary nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <span>Provincial<b>Health</b></span>
+      </div>
+      <p>The official healthcare information portal of the province — connecting residents with
+         hospitals, doctors, and trusted medical guidance.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="{{ url_for('hospitals_page') }}">Hospitals</a>
+      <a href="{{ url_for('doctors_page') }}">Doctors</a>
+      <a href="{{ url_for('services_page') }}">Services</a>
+      <a href="{{ url_for('appointment_page') }}">Appointments</a>
+      <a href="{{ url_for('news_page') }}">Health News</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Support</h4>
+      <a href="{{ url_for('chatbot_page') }}">AI Health Assistant</a>
+      <a href="{{ url_for('contact_page') }}">Contact Us</a>
+      <a href="{{ url_for('admin_page') }}">Admin Dashboard</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="footer-newsletter">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for province-wide health alerts and news.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+      <div class="emergency-mini">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Emergency: <strong>115</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Provincial Healthcare Information Portal. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Emergency Floating Button -->
+<a href="tel:115" class="emergency-float" title="Call Ambulance">
+  <i class="fa-solid fa-phone-volume"></i>
+</a>
+
+<!-- AI Chatbot Widget -->
+<div id="chatbot-widget">
+  <button id="chatbot-toggle-btn">
+    <i class="fa-solid fa-comment-medical"></i>
+    <span class="chatbot-ping"></span>
+  </button>
+
+  <div id="chatbot-popup">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <i class="fa-solid fa-robot"></i>
+        <div>
+          <strong>Provincial Health Assistant</strong>
+          <small><span class="status-dot"></span> Online</small>
+        </div>
+      </div>
+      <div class="chatbot-header-actions">
+        <button id="chatbot-dark-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <button id="chatbot-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+
+    <div class="chatbot-suggestions" id="chatbot-suggestions">
+      <button class="suggestion-chip">What are your hospital hours?</button>
+      <button class="suggestion-chip">I have a fever, what should I do?</button>
+      <button class="suggestion-chip">Where can I get vaccinated?</button>
+      <button class="suggestion-chip">How do I book an appointment?</button>
+    </div>
+
+    <form id="chatbot-form">
+      <input type="text" id="chatbot-input" placeholder="Type your health question..." autocomplete="off">
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/animation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

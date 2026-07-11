@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Provincial Healthcare Portal{% endblock %}
+
+{% block content %}
+<section class="page-hero small">
+  <p class="eyebrow reveal-up">Staff Only</p>
+  <h1 class="reveal-up delay-1">Admin Dashboard</h1>
+  <p class="reveal-up delay-2">Manage hospitals, doctors, appointments, and news content.</p>
+</section>
+
+<section class="section">
+  <div class="admin-tabs reveal-up">
+    <button class="admin-tab active" data-tab="appointments">Appointments</button>
+    <button class="admin-tab" data-tab="hospitals">Hospitals</button>
+    <button class="admin-tab" data-tab="doctors">Doctors</button>
+    <button class="admin-tab" data-tab="news">News</button>
+  </div>
+
+  <!-- Appointments -->
+  <div class="admin-panel active" id="panel-appointments">
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Patient</th><th>Phone</th><th>Hospital</th><th>Department</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for a in appointments %}
+          <tr data-id="{{ a.id }}">
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.phone }}</td>
+            <td>{{ a.hospital }}</td>
+            <td>{{ a.department }}</td>
+            <td>{{ a.appt_date }}</td>
+            <td>{{ a.appt_time }}</td>
+            <td><span class="status-pill">{{ a.status }}</span></td>
+            <td><button class="icon-btn delete-btn" data-type="appointments" data-id="{{ a.id }}"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" class="empty-row">No appointments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Hospitals -->
+  <div class="admin-panel" id="panel-hospitals">
+    <form class="admin-add-form" id="add-hospital-form">
+      <input type="text" name="name" placeholder="Hospital name" required>
+      <input type="text" name="address" placeholder="Address">
+      <input type="text" name="phone" placeholder="Phone">
+      <input type="number" step="0.1" name="rating" placeholder="Rating" value="4.5">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
+    </form>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Address</th><th>Phone</th><th>Rating</th><th></th></tr></thead>
+        <tbody>
+          {% for h in hospitals %}
+          <tr data-id="{{ h.id }}">
+            <td>{{ h.name }}</td><td>{{ h.address }}</td><td>{{ h.phone }}</td><td>{{ h.rating }}</td>
+            <td><button class="icon-btn delete-btn" data-type="hospitals" data-id="{{ h.id }}"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Doctors -->
+  <div class="admin-panel" id="panel-doctors">
+    <form class="admin-add-form" id="add-doctor-form">
+      <input type="text" name="name" placeholder="Doctor name" required>
+      <input type="text" name="specialty" placeholder="Specialty">
+      <input type="text" name="experience" placeholder="Experience">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
+    </form>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Specialty</th><th>Experience</th><th></th></tr></thead>
+        <tbody>
+          {% for d in doctors %}
+          <tr data-id="{{ d.id }}">
+            <td>{{ d.name }}</td><td>{{ d.specialty }}</td><td>{{ d.experience }}</td>
+            <td><button class="icon-btn delete-btn" data-type="doctors" data-id="{{ d.id }}"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- News -->
+  <div class="admin-panel" id="panel-news">
+    <form class="admin-add-form" id="add-news-form">
+      <input type="text" name="title" placeholder="News title" required>
+      <input type="text" name="summary" placeholder="Short summary">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
+    </form>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Title</th><th>Published</th><th></th></tr></thead>
+        <tbody>
+          {% for n in news %}
+          <tr data-id="{{ n.id }}">
+            <td>{{ n.title }}</td><td>{{ n.published_date }}</td>
+            <td><button class="icon-btn delete-btn" data-type="news" data-id="{{ n.id }}"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

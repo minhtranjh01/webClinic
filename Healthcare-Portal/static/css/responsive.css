@@ -1,0 +1,36 @@
+/* ==========================================================
+   responsive.css — Mobile / tablet breakpoints
+   ========================================================== */
+
+@media (max-width: 1080px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .map-weather-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .appointment-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .hero { padding-top: calc(var(--nav-height) + 20px); min-height: auto; padding-bottom: 60px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { justify-content: center; }
+  .section { padding: 50px 6vw; }
+  .stats-section { padding: 20px 6vw 50px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hospital-card.full, .news-card.full { grid-template-columns: 1fr; }
+  .hospital-card.full .card-image, .news-card.full .card-image { height: 200px; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .admin-add-form { flex-direction: column; }
+  .admin-add-form input { width: 100%; }
+  #chatbot-popup { bottom: 74px; }
+  .emergency-float { left: auto; right: 90px; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .nav-container { padding: 0 5vw; }
+  .card-grid { grid-template-columns: 1fr; }
+  #back-to-top { left: 16px; bottom: 16px; width: 42px; height: 42px; }
+  .emergency-float { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+  #chatbot-widget { bottom: 16px; right: 16px; }
+}

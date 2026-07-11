@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"> 
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">  
+    
+</head>
+<body>
+  {% extends "base.html" %}
+{% block title %}Provincial Healthcare Information Portal — Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="eyebrow reveal-up">Provincial Health Department</p>
+    <h1 class="reveal-up delay-1">Your health, <span class="text-gradient">guided</span> at every step.</h1>
+    <p class="hero-sub reveal-up delay-2">
+      Find trusted hospitals, connect with doctors, book appointments, and get instant
+      answers from our AI Health Assistant — all in one provincial healthcare portal.
+    </p>
+
+    <div class="hero-search reveal-up delay-3">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="hero-search-input" placeholder="Search hospitals, doctors, departments, news...">
+      <button id="hero-search-btn">Search</button>
+      <div class="search-results" id="hero-search-results"></div>
+    </div>
+
+    <div class="hero-cta reveal-up delay-4">
+      <a href="{{ url_for('appointment_page') }}" class="btn btn-primary">
+        <i class="fa-solid fa-calendar-check"></i> Book an Appointment
+      </a>
+      <a href="{{ url_for('chatbot_page') }}" class="btn btn-outline">
+        <i class="fa-solid fa-robot"></i> Ask the AI Assistant
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card reveal-up">
+      <i class="fa-solid fa-hospital"></i>
+      <h2 class="counter" data-target="{{ stats.hospitals }}">0</h2>
+      <p>Hospitals</p>
+    </div>
+    <div class="stat-card reveal-up delay-1">
+      <i class="fa-solid fa-user-doctor"></i>
+      <h2 class="counter" data-target="{{ stats.doctors }}">0</h2>
+      <p>Doctors</p>
+    </div>
+    <div class="stat-card reveal-up delay-2">
+      <i class="fa-solid fa-people-group"></i>
+      <h2 class="counter" data-target="{{ stats.patients_served }}">0</h2>
+      <p>Patients Served</p>
+    </div>
+    <div class="stat-card reveal-up delay-3">
+      <i class="fa-solid fa-truck-medical"></i>
+      <h2 class="counter" data-target="{{ stats.emergency_centers }}">0</h2>
+      <p>Emergency Centers</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Hospitals -->
+<section class="section" id="featured-hospitals">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Trusted Facilities</p>
+    <h2>Featured Hospitals</h2>
+    <p class="section-sub">Top-rated hospitals across the province, ready to care for you.</p>
+  </div>
+
+  <div class="card-grid">
+    {% for h in hospitals %}
+    <div class="hospital-card reveal-up delay-{{ loop.index0 % 4 }}">
+      <div class="card-image">
+        <img src="{{ url_for('static', filename='images/' ~ h.image) }}" alt="{{ h.name }}"
+             onerror="this.src='https://images.unsplash.com/photo-1587351021355-a479a299d2f9?q=80&w=800&auto=format&fit=crop'">
+        <span class="rating-badge"><i class="fa-solid fa-star"></i> {{ h.rating }}</span>
+      </div>
+      <div class="card-body">
+        <h3>{{ h.name }}</h3>
+        <p class="card-meta"><i class="fa-solid fa-location-dot"></i> {{ h.address }}</p>
+        <p class="card-meta"><i class="fa-solid fa-phone"></i> {{ h.phone }}</p>
+        <a href="{{ url_for('hospitals_page') }}#hospital-{{ h.id }}" class="btn btn-ghost">View Details</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Medical Services -->
+<section class="section section-alt" id="services-preview">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">What We Offer</p>
+    <h2>Medical Services</h2>
+    <p class="section-sub">Comprehensive care available across our provincial network.</p>
+  </div>
+
+  <div class="services-grid">
+    {% set services = [
+      ("stethoscope", "General Checkup", "Routine health screening and preventive care."),
+      ("truck-medical", "Emergency", "24/7 emergency response and trauma care."),
+      ("syringe", "Vaccination", "Immunization programs for all ages."),
+      ("tooth", "Dental", "Complete dental care and oral health services."),
+      ("heart-pulse", "Cardiology", "Heart health diagnostics and treatment."),
+      ("child-reaching", "Pediatrics", "Specialized care for infants and children."),
+      ("video", "Telemedicine", "Consult doctors remotely from home.")
+    ] %}
+    {% for icon, title, desc in services %}
+    <div class="service-card reveal-up delay-{{ loop.index0 % 4 }}">
+      <div class="service-icon"><i class="fa-solid fa-{{ icon }}"></i></div>
+      <h3>{{ title }}</h3>
+      <p>{{ desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Health News -->
+<section class="section" id="health-news">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Stay Informed</p>
+    <h2>Health News</h2>
+    <p class="section-sub">Latest updates from the Provincial Health Department.</p>
+  </div>
+
+  <div class="card-grid">
+    {% for n in news %}
+    <div class="news-card reveal-up delay-{{ loop.index0 % 4 }}">
+      <div class="card-image">
+        <img src="{{ url_for('static', filename='images/' ~ n.image) }}" alt="{{ n.title }}"
+             onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop'">
+      </div>
+      <div class="card-body">
+        <p class="card-date"><i class="fa-regular fa-calendar"></i> {{ n.published_date.split(' ')[0] }}</p>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.summary }}</p>
+        <a href="{{ url_for('news_page') }}#news-{{ n.id }}" class="link-arrow">Read More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Health Tips Carousel -->
+<section class="section section-alt">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Daily Wellness</p>
+    <h2>Health Tips</h2>
+  </div>
+  <div class="tips-carousel reveal-up" id="tips-carousel">
+    <div class="tips-track" id="tips-track">
+      <div class="tip-slide"><i class="fa-solid fa-droplet"></i><p>Drink at least 8 glasses of water a day to stay hydrated.</p></div>
+      <div class="tip-slide"><i class="fa-solid fa-person-walking"></i><p>Aim for 30 minutes of physical activity, most days of the week.</p></div>
+      <div class="tip-slide"><i class="fa-solid fa-bed"></i><p>Adults should get 7–9 hours of quality sleep every night.</p></div>
+      <div class="tip-slide"><i class="fa-solid fa-apple-whole"></i><p>Fill half your plate with fruits and vegetables at each meal.</p></div>
+      <div class="tip-slide"><i class="fa-solid fa-hand-holding-heart"></i><p>Regular checkups help catch health issues early.</p></div>
+    </div>
+    <button class="tip-nav prev" id="tip-prev"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="tip-nav next" id="tip-next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Patient Voices</p>
+    <h2>Testimonials</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card reveal-up">
+      <i class="fa-solid fa-quote-left"></i>
+      <p>The online appointment system saved me hours of waiting. Booking a cardiologist took less than two minutes.</p>
+      <strong>— Nguyen Thi Lan, Central District</strong>
+    </div>
+    <div class="testimonial-card reveal-up delay-1">
+      <i class="fa-solid fa-quote-left"></i>
+      <p>The AI assistant helped me understand my symptoms at 2 AM and told me exactly when to go to the ER.</p>
+      <strong>— Tran Van Hieu, East District</strong>
+    </div>
+    <div class="testimonial-card reveal-up delay-2">
+      <i class="fa-solid fa-quote-left"></i>
+      <p>Our whole family got vaccinated thanks to the clear schedule posted on the news page.</p>
+      <strong>— Le Thi Mai, West District</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section class="section section-alt" id="faq">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Need Help?</p>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list reveal-up">
+    <div class="faq-item">
+      <button class="faq-question">How do I book an appointment? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><p>Go to the Appointment page, choose your hospital and doctor, then pick a date and time that works for you.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Is the AI Health Assistant free to use? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><p>Yes, it's completely free and available 24/7 through the chat icon in the bottom corner of every page.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">What should I do in a medical emergency? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><p>Call 115 for an ambulance immediately, or go to the nearest hospital's emergency department.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Can I see a doctor without visiting a hospital? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><p>Yes, several hospitals on this portal offer Telemedicine consultations — check the Services page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Contacts -->
+<section class="section emergency-section">
+  <div class="section-header reveal-up">
+    <p class="eyebrow">Save These Numbers</p>
+    <h2>Emergency Contacts</h2>
+  </div>
+  <div class="emergency-grid">
+    <a href="tel:115" class="emergency-card reveal-up">
+      <i class="fa-solid fa-truck-medical"></i>
+      <h3>Ambulance</h3>
+      <p>115</p>
+    </a>
+    <a href="tel:114" class="emergency-card reveal-up delay-1">
+      <i class="fa-solid fa-fire-extinguisher"></i>
+      <h3>Fire Department</h3>
+      <p>114</p>
+    </a>
+    <a href="tel:113" class="emergency-card reveal-up delay-2">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Police</h3>
+      <p>113</p>
+    </a>
+    <a href="tel:02255551000" class="emergency-card reveal-up delay-3">
+      <i class="fa-solid fa-building-shield"></i>
+      <h3>Provincial Health Dept.</h3>
+      <p>0225-555-1000</p>
+    </a>
+  </div>
+</section>
+
+<!-- Google Map + Weather Widget -->
+<section class="section section-alt">
+  <div class="map-weather-grid">
+    <div class="map-embed reveal-up">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.5!2d105.85!3d20.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDAxJzI3LjkiTiAxMDXCsDUxJzAwLjAiRQ!5e0!3m2!1sen!2s!4v1700000000000"
+        width="100%" height="360" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Provincial Health Map"></iframe>
+    </div>
+    <div class="weather-widget reveal-up delay-1">
+      <h3><i class="fa-solid fa-cloud-sun"></i> Today's Weather</h3>
+      <div class="weather-body" id="weather-body">
+        <p class="weather-temp">29°C</p>
+        <p>Partly Cloudy · Feels like 32°C</p>
+        <p class="weather-note">High humidity — remember to stay hydrated during outdoor activity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+</body>
+</html>

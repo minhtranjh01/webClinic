@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}AI Health Assistant — Provincial Healthcare Portal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow reveal-up">Available 24/7</p>
+  <h1 class="reveal-up delay-1">AI Health Assistant</h1>
+  <p class="reveal-up delay-2">Ask about hospitals, doctors, services, vaccinations, or general health questions.</p>
+</section>
+
+<section class="section">
+  <div class="fullpage-chat reveal-up">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <i class="fa-solid fa-robot"></i>
+        <div>
+          <strong>Provincial Health Assistant</strong>
+          <small><span class="status-dot"></span> Online</small>
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-messages" id="fullpage-chatbot-messages"></div>
+    <div class="chatbot-suggestions" id="fullpage-chatbot-suggestions">
+      <button class="suggestion-chip">What are your hospital hours?</button>
+      <button class="suggestion-chip">I have a fever, what should I do?</button>
+      <button class="suggestion-chip">Where can I get vaccinated?</button>
+      <button class="suggestion-chip">How do I book an appointment?</button>
+    </div>
+    <form id="fullpage-chatbot-form">
+      <input type="text" id="fullpage-chatbot-input" placeholder="Type your health question..." autocomplete="off">
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <p class="chat-disclaimer">
+    <i class="fa-solid fa-circle-info"></i>
+    This assistant provides general health information and is not a substitute for professional medical advice.
+    In an emergency, call <strong>115</strong> immediately.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Provincial Healthcare Portal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow reveal-up">Get In Touch</p>
+  <h1 class="reveal-up delay-1">Contact Us</h1>
+  <p class="reveal-up delay-2">Questions, feedback, or partnership inquiries — we'd love to hear from you.</p>
+</section>
+
+<section class="section">
+  <div class="contact-grid">
+    <form class="glass-form reveal-up" id="contact-form">
+      <div id="contact-alert" class="form-alert" style="display:none;"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c_name">Name *</label>
+          <input type="text" id="c_name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="c_email">Email *</label>
+          <input type="email" id="c_email" required placeholder="you@example.com">
+        </div>+
+      </div>
+      <div class="form-group">
+        <label for="c_subject">Subject</label>
+        <input type="text" id="c_subject" placeholder="How can we help?">
+      </div>
+      <div class="form-group">
+        <label for="c_message">Message *</label>
+        <textarea id="c_message" rows="5" required placeholder="Write your message here..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+      </button>
+    </form>
+
+    <aside class="contact-info reveal-up delay-1">
+      <div class="side-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <h4>Address</h4>
+        <p>Provincial Health Department, 1 Government Plaza, Central District</p>
+      </div>
+      <div class="side-card">
+        <i class="fa-solid fa-phone"></i>
+        <h4>Phone</h4>
+        <p>0225-555-1000</p>
+      </div>
+      <div class="side-card">
+        <i class="fa-solid fa-envelope"></i>
+        <h4>Email</h4>
+        <p>info@provincialhealth.gov</p>
+      </div>
+      <div class="side-card">
+        <i class="fa-regular fa-clock"></i>
+        <h4>Office Hours</h4>
+        <p>Mon–Fri, 8:00 AM – 5:00 PM</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

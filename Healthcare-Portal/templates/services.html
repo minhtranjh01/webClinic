@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Medical Services — Provincial Healthcare Portal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow reveal-up">What We Offer</p>
+  <h1 class="reveal-up delay-1">Medical Services</h1>
+  <p class="reveal-up delay-2">Comprehensive healthcare services available across the provincial network.</p>
+</section>
+
+<section class="section">
+  <div class="services-grid">
+    {% set services = [
+      ("stethoscope", "General Checkup", "Routine health screening, physical exams, and preventive care for all ages.", "Available at every hospital and community clinic."),
+      ("truck-medical", "Emergency", "24/7 emergency response, trauma care, and rapid ambulance dispatch.", "Call 115 or visit any hospital emergency department."),
+      ("syringe", "Vaccination", "Immunization programs including routine childhood vaccines and seasonal campaigns.", "Free vaccination weeks announced on the News page."),
+      ("tooth", "Dental", "Cleanings, fillings, extractions, and general oral health care.", "Available at St. Mary Community Clinic and partner hospitals."),
+      ("heart-pulse", "Cardiology", "Heart health diagnostics, ECG, and treatment for cardiovascular conditions.", "Led by our cardiology specialists at Provincial General Hospital."),
+      ("child-reaching", "Pediatrics", "Specialized medical care for infants, children, and adolescents.", "Sunrise Children's Hospital is our dedicated pediatric center."),
+      ("video", "Telemedicine", "Remote video consultations with licensed doctors from home.", "Ideal for residents in rural or remote districts."),
+      ("baby-carriage", "Obstetrics & Gynecology", "Prenatal care, delivery services, and women's health.", "Available at Riverside Medical Center."),
+      ("brain", "Mental Health", "Confidential counseling and psychiatric support services.", "Ask our AI Assistant for referral guidance.")
+    ] %}
+    {% for icon, title, desc, note in services %}
+    <div class="service-card detailed reveal-up delay-{{ loop.index0 % 4 }}">
+      <div class="service-icon"><i class="fa-solid fa-{{ icon }}"></i></div>
+      <h3>{{ title }}</h3>
+      <p>{{ desc }}</p>
+      <p class="service-note"><i class="fa-solid fa-circle-info"></i> {{ note }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

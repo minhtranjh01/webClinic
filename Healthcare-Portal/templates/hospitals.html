@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Hospitals — Provincial Healthcare Portal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow reveal-up">Provincial Network</p>
+  <h1 class="reveal-up delay-1">Hospitals & Medical Centers</h1>
+  <p class="reveal-up delay-2">Find the right facility for your care, with contact details, ratings, and directions.</p>
+</section>
+
+<section class="section">
+  <div class="card-grid">
+    {% for h in hospitals %}
+    <div class="hospital-card full" id="hospital-{{ h.id }}">
+      <div class="card-image">
+        <img src="{{ url_for('static', filename='images/' ~ h.image) }}" alt="{{ h.name }}"
+             onerror="this.src='https://images.unsplash.com/photo-1587351021355-a479a299d2f9?q=80&w=800&auto=format&fit=crop'">
+        <span class="rating-badge"><i class="fa-solid fa-star"></i> {{ h.rating }}</span>
+      </div>
+      <div class="card-body">
+        <h3>{{ h.name }}</h3>
+        <p>{{ h.description }}</p>
+        <p class="card-meta"><i class="fa-solid fa-location-dot"></i> {{ h.address }}</p>
+        <p class="card-meta"><i class="fa-solid fa-phone"></i> {{ h.phone }}</p>
+        <div class="card-actions">
+          <a href="{{ h.map_url }}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-map"></i> Map</a>
+          <a href="{{ url_for('appointment_page') }}?hospital_id={{ h.id }}" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Appointment</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
